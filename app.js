@@ -5,7 +5,10 @@ import {
     addDoc,
     getDocs,
     deleteDoc,
-    doc
+    doc,
+    query,
+    where,
+    updateDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
@@ -290,12 +293,28 @@ staff: document.getElementById("staff").value,
     date: new Date().toLocaleDateString("ja-JP")
 };
 
-await addDoc(collection(db, "sales"), result);
+const staffName = result.staff;
+const today = result.date;
+
+const q = query(
+    collection(db, "sales"),
+    where("staff", "==", staffName),
+    where("date", "==", today)
+);
+
+const snapshot = await getDocs(q);
+
+if (snapshot.empty) {
+    await addDoc(collection(db, "sales"), result);
+} else {
+    await updateDoc(snapshot.docs[0].ref, result);
+}
 
 alert("本日のデータを保存しました！");
-lockInputs();
 
-localStorage.setItem("todayLocked","true");
+// lockInputs();
+
+localStorage.removeItem("todayLocked");
 
 localStorage.setItem(
     "savedDate",
@@ -307,35 +326,10 @@ localStorage.setItem(
 
 // ===== 本日保存後ロック =====
 
-function lockInputs() {
-
-    const inputs = document.querySelectorAll("input");
-
-    inputs.forEach(input => {
-        input.disabled = true;
-    });
-
-    document.getElementById("morningSaveBtn").disabled = true;
-    document.getElementById("daySaveBtn").disabled = true;
-    document.getElementById("pmSaveBtn").disabled = true;
-    document.getElementById("calcBtn").disabled = true;
-    document.getElementById("todaySaveBtn").disabled = true;
-
-}
 
 // ===== ロック状態を復元 =====
 
 /*
-
-window.addEventListener("load", () => {
-
-    if(localStorage.getItem("todayLocked") === "true"){
-
-        lockInputs();
-
-    }
-
-});
 
 */
 
