@@ -249,7 +249,7 @@ todaySaveBtn.addEventListener("click", saveToday);
 async function saveToday() {
 
 const result = {
-
+staff: document.getElementById("staff").value,
     staff: document.getElementById("staffName").textContent,
 
     grandTotal: document.getElementById("grandTotal").textContent,
