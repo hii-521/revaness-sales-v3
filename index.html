@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVANESS営業管理システム</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="loginPage">
+
+        <h1>REVANESS</h1>
+        <h2>営業管理システム</h2>
+
+        <label>担当者</label>
+
+        <select id="staff">
+            <option value="">選択してください</option>
+            <option value="涌井">涌井</option>
+            <option value="児玉">児玉</option>
+            <option value="豊田">豊田</option>
+            <option value="新海">新海</option>
+            <option value="湧田">湧田</option>
+        </select>
+
+        <button id="loginBtn">ログイン</button>
+
+    </div>
+
+<div id="mainPage" style="display:none;">
+
+    <h2 id="staffName"></h2>
+
+    <div class="card">
+
+        <h3>午前</h3>
+
+        <table class="inputTable">
+
+            <tr>
+                <th></th>
+                <th>営業</th>
+                <th>面談</th>
+            </tr>
+
+            <tr>
+                <td> カメラ付き</td>
+                <td><input type="number" id="amCameraSales"></td>
+                <td><input type="number" id="amCameraMeeting"></td>
+            </tr>
+
+            <tr>
+                <td> カメラなし</td>
+                <td><input type="number" id="amNoCameraSales"></td>
+                <td><input type="number" id="amNoCameraMeeting"></td>
+            </tr>
+
+            <tr>
+                <td> ノック</td>
+                <td><input type="number" id="amKnockSales"></td>
+                <td><input type="number" id="amKnockMeeting"></td>
+            </tr>
+
+            <tr>
+                <td> 声がけ</td>
+                <td><input type="number" id="amVoiceSales"></td>
+                <td><input type="number" id="amVoiceMeeting"></td>
+            </tr>
+
+            <tr>
+                <td> 満足度</td>
+                <td colspan="2">
+                    <input type="number" id="amSatisfaction">
+                </td>
+            </tr>
+
+        </table>
+
+        <button id="morningSaveBtn">
+            午前保存
+        </button>
+
+    </div>
+
+<div class="card">
+
+    <h3>日中</h3>
+
+    <table class="inputTable">
+
+        <tr>
+            <th></th>
+            <th>営業</th>
+            <th>面談</th>
+        </tr>
+
+        <tr>
+            <td> カメラ付き</td>
+            <td><input type="number" id="dayCameraSales"></td>
+            <td><input type="number" id="dayCameraMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> カメラなし</td>
+            <td><input type="number" id="dayNoCameraSales"></td>
+            <td><input type="number" id="dayNoCameraMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> ノック</td>
+            <td><input type="number" id="dayKnockSales"></td>
+            <td><input type="number" id="dayKnockMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> 声がけ</td>
+            <td><input type="number" id="dayVoiceSales"></td>
+            <td><input type="number" id="dayVoiceMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> 満足度</td>
+            <td colspan="2">
+                <input type="number" id="daySatisfaction">
+            </td>
+        </tr>
+
+    </table>
+
+    <button id="daySaveBtn">
+        日中保存
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h3>夕方</h3>
+
+    <table class="inputTable">
+
+        <tr>
+            <th></th>
+            <th>営業</th>
+            <th>面談</th>
+        </tr>
+
+        <tr>
+            <td> カメラ付き</td>
+            <td><input type="number" id="pmCameraSales"></td>
+            <td><input type="number" id="pmCameraMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> カメラなし</td>
+            <td><input type="number" id="pmNoCameraSales"></td>
+            <td><input type="number" id="pmNoCameraMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> ノック</td>
+            <td><input type="number" id="pmKnockSales"></td>
+            <td><input type="number" id="pmKnockMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> 声がけ</td>
+            <td><input type="number" id="pmVoiceSales"></td>
+            <td><input type="number" id="pmVoiceMeeting"></td>
+        </tr>
+
+        <tr>
+            <td> 満足度</td>
+            <td colspan="2">
+                <input type="number" id="pmSatisfaction">
+            </td>
+        </tr>
+
+    </table>
+
+    <button id="pmSaveBtn">
+        夕方保存
+    </button>
+
+</div>
+<div class="card">
+
+    <h3>本日の集計</h3>
+
+    <table class="inputTable">
+
+ <tr>
+    <td> カメラ付き</td>
+    <td><span id="cameraTotal">0【0】</span></td>
+    <td><span id="cameraRate">0%</span></td>
+</tr>
+
+<tr>
+    <td> カメラなし</td>
+    <td><span id="noCameraTotal">0【0】</span></td>
+    <td><span id="noCameraRate">0%</span></td>
+</tr>
+
+<tr>
+    <td> ノック</td>
+    <td><span id="knockTotal">0【0】</span></td>
+    <td><span id="knockRate">0%</span></td>
+</tr>
+
+<tr>
+    <td> 声がけ</td>
+    <td><span id="voiceTotal">0【0】</span></td>
+    <td><span id="voiceRate">0%</span></td>
+</tr>
+
+<tr>
+    <td><strong> 最終面談率</strong></td>
+    <td><strong><span id="grandTotal">0【0】</span></strong></td>
+    <td><strong><span id="finalRate">0%</span></strong></td>
+</tr>
+
+<tr>
+    <td> 満足度平均</td>
+    <td colspan="2">
+        <span id="averageSatisfaction">0.0</span>
+    </td>
+</tr>       
+
+    </table>
+
+    <button id="calcBtn">
+        本日の集計
+    </button>
+
+<button id="todaySaveBtn">
+    本日保存
+    </button>
+
+    <button id="todaySummaryBtn">
+ 店舗合計
+</button>
+<button id="monthlySummaryBtn">月間集計</button>
+
+<div id="monthlySummaryArea" style="display:none;"></div>
+
+<div id="todaySummaryArea" style="display:none;"></div>
+
+<button id="resetAllBtn" style="background:#d32f2f;color:#fff;">
+    全データリセット
+</button>
+</div>
+
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
